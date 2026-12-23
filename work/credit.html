@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 法金授信決策輔助・Ting Wei</title>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="who" href="../">Ting Wei</a>
+  <nav aria-label="網站目錄"><a href="../#work" aria-current="page">作品</a><a href="../#about">關於</a></nav>
+</div></header>
+
+<main class="wrap">
+<p class="crumb"><a href="../#work">作品</a>　/　永豐銀行專題競賽</p>
+<section class="head">
+  <div>
+    <h1>AI 法金授信決策輔助</h1>
+    <p class="lead">從信用評等仍屬中低風險的上市櫃公司中，提早找出隔年可能轉為高風險的企業，並換算成授信人員看得懂的名單、因素與預期損失。</p>
+  </div>
+  <dl>
+    <dt>場合</dt><dd>永豐銀行專題競賽・法金組</dd>
+    <dt>時間</dt><dd>2026 年 11 月至 12 月</dd>
+    <dt>團隊</dt><dd>第五組，7 人</dd>
+    <dt>我負責</dt><dd>全部簡報製作，以及展示網站的架構與建置</dd>
+    <dt>模型</dt><dd>由團隊完成</dd>
+  </dl>
+</section>
+
+<figure class="hero"><img src="../img/credit-results.jpg" alt="競賽網站的模型結果頁，比較 TCRI 等級與 AI 模型的 AUC" width="1600" height="1000"></figure>
+<p class="cap">競賽網站的模型結果頁。左圖為預警（284 次惡化），右圖為違約（72 次）。</p>
+
+<section class="sec">
+  <h2>問題</h2>
+  <div>
+    <p>銀行審查企業授信時常參考 TCRI 信用評等，但評等調降公布時，公司的狀況往往已經變差一段時間。2010 到 2023 年間，有 576 次公司由中低風險（TCRI 1–6 級）跌到高風險。團隊想知道，能否只用公開財報比評等更早看到這些變化。</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>做法</h2>
+  <div>
+    <ul>
+      <li>資料使用台灣經濟新報（TEJ）信用評等主表 2010–2023 年，共 28,763 筆、2,656 家公司，搭配合併財報計算 31 項財務指標。</li>
+      <li>標籤設為「隔年由中低風險落到高風險」。違約在七年回測中只有 72 次，而且發生時銀行已來不及處理，所以違約只當輔助指標。</li>
+      <li>模擬銀行實際拿得到資料的時間點：假設每年 7 月計分，此時前一年度年報與 TCRI 都已公布，再逐年做樣本外回測（2016–2022 年計分，預測 2017–2023 年）。</li>
+      <li>TCRI 不放進模型，只當比較對象，避免「用評等預測評等」。每家公司列出影響分數的前三項因素，方便授信人員解讀。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>結果</h2>
+  <div>
+    <p>8,533 家次的樣本外測試中，模型和 TCRI 等級的差距如下。若每年加強追蹤模型列為等級 5 的約 244 家，可以涵蓋 73% 隔年惡化的公司，時間上中位數約比評等調降早 11 個月。</p>
+    <div class="bars" role="group" aria-label="模型與 TCRI 比較">
+      <h3>預警 AUC（越接近 1 越好）</h3>
+      <div class="bar ai"><span>AI 模型</span><span class="track"><span class="fill" style="display:block;width:85.1%"></span></span><span class="v">0.851</span></div>
+      <div class="bar"><span>TCRI 等級</span><span class="track"><span class="fill" style="display:block;width:75.7%"></span></span><span class="v">0.757</span></div>
+      <h3>分數最高 10% 的公司涵蓋多少隔年惡化者</h3>
+      <div class="bar ai"><span>AI 模型</span><span class="track"><span class="fill" style="display:block;width:49.6%"></span></span><span class="v">49.6%</span></div>
+      <div class="bar"><span>TCRI 等級</span><span class="track"><span class="fill" style="display:block;width:20.8%"></span></span><span class="v">20.8%</span></div>
+      <h3>違約 AUC</h3>
+      <div class="bar ai"><span>AI 模型</span><span class="track"><span class="fill" style="display:block;width:89.2%"></span></span><span class="v">0.892</span></div>
+      <div class="bar"><span>TCRI 等級</span><span class="track"><span class="fill" style="display:block;width:90.9%"></span></span><span class="v">0.909</span></div>
+    </div>
+    <p>違約預測沒有比較好，兩者相近。比賽結束後，再用 2026 年最新公布的 TCRI 檢查 2025 年的名單，AUC 為 0.838。</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>我做的部分</h2>
+  <div>
+    <p>簡報 33 頁照授信流程排成貸前、貸中、貸後三段，把 AUC 這類模型指標換成銀行的語言：每年要加強追蹤幾家、能提早幾個月、涵蓋的惡化公司借款有多少。</p>
+    <p>展示網站 8 頁，讓評審自己查任一公司的分數與前三項因素、輸入授信餘額試算預期損失，並對照簡報頁碼。銀行內網常擋外部網站，所以另做了雙擊就能開的離線版單一 HTML。即時重大訊息功能見<a href="news.html">下一個案例</a>。</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>限制</h2>
+  <div>
+    <p>邏輯斯迴歸的 AUC 是 0.846，和主模型的差距在統計上不顯著，所以成效主要來自指標與回測設計，而不是演算法本身。上市櫃公司只占銀行授信戶的一部分；只用實務常看的五個比率回測，AUC 只有 0.627，因此定位是補充現有審查，不是取代。</p>
+    <p class="note">原始資料來自 TEJ，受授權限制，這裡只放彙總結果，不公開個別公司資料；競賽網站因此設有密碼，不在這裡提供連結。</p>
+  </div>
+</section>
+
+<nav class="next" aria-label="其他作品"><a href="../#work">← 所有作品</a><a href="news.html">下一個：當日重大訊息預警 →</a></nav>
+</main>
+</body>
+</html>

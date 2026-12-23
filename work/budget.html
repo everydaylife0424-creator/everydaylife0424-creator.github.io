@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>預算預測與差異分析助手・Ting Wei</title>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="who" href="../">Ting Wei</a>
+  <nav aria-label="網站目錄"><a href="../#work" aria-current="page">作品</a><a href="../#about">關於</a></nav>
+</div></header>
+
+<main class="wrap">
+<p class="crumb"><a href="../#work">作品</a>　/　法巴人壽商業競賽</p>
+<section class="head">
+  <div>
+    <h1>預算預測與差異分析助手</h1>
+    <p class="lead">幫壽險公司的財務部回答兩個問題：差異是預算本來就編錯，還是業務執行落差；照目前趨勢，年底會不會達標。</p>
+  </div>
+  <dl>
+    <dt>場合</dt><dd>法巴人壽商業競賽・財務、精算與數據管理主題</dd>
+    <dt>時間</dt><dd>2026 年 10 月至 11 月</dd>
+    <dt>團隊</dt><dd>阿嬤哩底隊，2 人</dd>
+    <dt>形式</dt><dd>Streamlit 網站、簡報、3 分鐘影片</dd>
+    <dt>資料</dt><dd>依法巴公開數字校準的模擬資料</dd>
+  </dl>
+</section>
+
+<figure class="hero"><img src="../img/budget-rolling.jpg" alt="滾動預測頁：每月實際數、這時候的預測、年初的預測與預算" width="1600" height="693"></figure>
+<p class="cap">滾動預測頁。黑色是已知的實際數，藍色是用到 9 月資料重估的剩餘月份，金色線是預算。</p>
+
+<section class="sec">
+  <h2>問題</h2>
+  <div>
+    <p>2026 年 1–9 月，全公司保費只比預算多 3.9%，看起來很正常。拆到商品層級才發現，分紅保單比預算少 11.8%、房貸壽險少 17.6%，另一邊投資型多了不少，事件彼此抵銷。只看總數，財務部什麼都看不到。</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>做法</h2>
+  <div>
+    <ul>
+      <li>差異拆成兩段：實際 − 預算 ＝（預測 − 預算）＋（實際 − 預測）。前者是預算編列差，後者是執行差，再往下拆成量差、價差和佣金率差。</li>
+      <li>預測只用到前一年 12 月的資料，模擬編預算當下拿得到的資訊。預算落在預測的 95% 區間外，才判定「預算編錯」。</li>
+      <li>資料先過一輪 SQL 規則檢核和異常偵測，把資料錯誤和真實事件分開；真實的異常不刪，留給差異分析當線索。</li>
+      <li>AI 只根據算好的數字表寫說明，寫完逐句核對數字，對不上就重寫。另有可以查資料庫的 AI 助手回答「這個差異是哪個通路造成的」這類問題。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>結果</h2>
+  <div>
+    <p>分紅保單比預算少 11.8%，但和預測只差 2.3%，所以判定是預算成長率設成 15% 太高（歷史約 1.4%），不是業務沒做好；房貸壽險則是平均保費下降 15% 造成的價差。</p>
+    <p>資料裡刻意埋了 8 個資料錯誤和 8 個事件，網站全部抓到、沒有誤報；換 10 組不同的模擬資料，平均誤報 1.2 次。每月用最新實際數重估全年，單月誤差從原本預算的 12.1% 降到 6.3%。</p>
+    <figure><img src="../img/budget-overview.jpg" alt="網站總覽頁：四個重點數字與各商品、費用的全年預估達成表" width="1380" height="857" loading="lazy"></figure>
+    <p class="cap">總覽頁：照目前趨勢，各商品與費用年底的預估達成率與主要原因。</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>限制與檢討</h2>
+  <div>
+    <p>初賽沒有入圍，主辦單位沒有提供評審意見。回頭看，資料是自己產生的，容易被看成自己出題自己答；功能做了十幾頁，評審幾分鐘內不容易抓到主軸；準確度也沒有換算成財務部省下的工時。後來做永豐專題時，網站改成預先算好結果、首頁只講一個主軸，就是從這次學到的。</p>
+    <p class="note">2026 年 12 月比賽結束後，網站拿掉了 emoji 燈號、改用表格，並移除 R 套件讓網站從休眠叫醒更快；顯示的數字沒有改變。</p>
+    <div class="links"><a href="https://budget-variance-edx87fcvqcrqbxyrwjzqqh.streamlit.app">開啟線上網站</a></div>
+    <p class="note">免費主機久沒人開會休眠，第一次開啟可能要等一分鐘左右。</p>
+  </div>
+</section>
+
+<nav class="next" aria-label="其他作品"><a href="news.html">← 上一個：當日重大訊息預警</a><a href="home.html">下一個：HOME →</a></nav>
+</main>
+</body>
+</html>
