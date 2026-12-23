@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>當日重大訊息預警・Ting Wei</title>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="who" href="../">Ting Wei</a>
+  <nav aria-label="網站目錄"><a href="../#work" aria-current="page">作品</a><a href="../#about">關於</a></nav>
+</div></header>
+
+<main class="wrap">
+<p class="crumb"><a href="../#work">作品</a>　/　永豐銀行專題競賽</p>
+<section class="head">
+  <div>
+    <h1>當日重大訊息預警</h1>
+    <p class="lead">每天整理上市櫃公司的重大訊息與新聞，分出授信上要留意的風險，以及可以主動接洽的業務機會。</p>
+  </div>
+  <dl>
+    <dt>場合</dt><dd>永豐銀行專題競賽的展示網站</dd>
+    <dt>時間</dt><dd>2026 年 11 月至 12 月</dd>
+    <dt>形式</dt><dd>Streamlit 網站，另有離線版單一 HTML</dd>
+    <dt>我負責</dt><dd>網站的架構與建置</dd>
+    <dt>資料</dt><dd>證交所、櫃買中心 OpenAPI，Google 新聞 RSS</dd>
+  </dl>
+</section>
+
+<figure class="hero"><img src="../img/credit-news.jpg" alt="今日焦點表格，公司代號、名稱、模型分數與標題已模糊處理" width="1600" height="766"></figure>
+<p class="cap">「今日焦點」表格（2026 年 12 月 3 日快照）。公司代號、名稱、模型分數與標題已模糊處理。</p>
+
+<section class="sec">
+  <h2>問題</h2>
+  <div>
+    <p>財報一年只更新一次。像康友-KY 這類財報看不出異狀、卻突然違約的公司，模型抓不到。所以在模型名單之外，再接上每天更新的公開資訊，讓授信人員一早就知道哪些客戶有事。</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>做法</h2>
+  <div>
+    <ul>
+      <li>抓證交所與櫃買中心的每日重大訊息，以及 Google 新聞 RSS；新聞只保留標題含公司名稱的，避免只在內文順帶提到的報導。</li>
+      <li>用兩組字眼比對主旨與說明：違約、跳票、重整、更換會計師這類列為「需留意」；擴廠、增資、聯貸、併購、得標這類列為「業務機會」，代表公司可能需要資金。</li>
+      <li>「今日焦點」把訊息依公司彙整成一列。需留意的依風險等級由高到低排；業務機會由低到高排，因為風險低又需要資金的公司正是銀行想接洽的客戶。</li>
+      <li>重大訊息每 10 分鐘最多抓一次、新聞 30 分鐘，來源連不上時頁面照常顯示並註明。銀行內網常擋外部網站，所以離線版會內嵌最近一次的資料快照。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="try">
+  <h2>試試分類規則</h2>
+  <div>
+    <p>下面用的是網站實際使用的字眼清單。貼上一則公告主旨，或點一個範例，看它會被分到哪一類。</p>
+    <div class="try">
+      <label for="q">公告主旨或新聞標題</label>
+      <input id="q" type="text" autocomplete="off" placeholder="例如：本公司董事會決議辦理現金增資">
+      <div class="chips" id="ex" aria-label="範例"></div>
+      <p class="note">範例是為了示範而寫的句子，不是真實公告。</p>
+      <div class="out" id="out" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>結果</h2>
+  <div>
+    <p>2026 年 12 月 4 日現場報告時，業師特別肯定這項功能，並提到銀行近期也開始以類似方式運作。</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>限制</h2>
+  <div>
+    <p>目前只做關鍵字比對，所以「虧損收斂」會被當成負面、「取消擴廠」會被當成機會，上面的試玩可以看到這種誤判；頁面上因此提醒以原文為準。公開資料看起來一天更新一次，正式導入要改接公開資訊觀測站的即時公告。</p>
+  </div>
+</section>
+
+<nav class="next" aria-label="其他作品"><a href="credit.html">← 上一個：AI 法金授信決策輔助</a><a href="budget.html">下一個：預算預測與差異分析助手 →</a></nav>
+</main>
+<script src="../js/news-demo.js"></script>
+</body>
+</html>

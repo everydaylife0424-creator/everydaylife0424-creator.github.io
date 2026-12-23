@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOME・Ting Wei</title>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="who" href="../">Ting Wei</a>
+  <nav aria-label="網站目錄"><a href="../#work" aria-current="page">作品</a><a href="../#about">關於</a></nav>
+</div></header>
+
+<main class="wrap">
+<p class="crumb"><a href="../#work">作品</a>　/　個人專案</p>
+<section class="head">
+  <div>
+    <h1>HOME：取代 Notion 的個人效率 App</h1>
+    <p class="lead">待辦、每日進度、健身紀錄和讀書計畫放在同一個地方，電腦、iPad 和手機同步。我從 2026 年 11 月起每天使用。</p>
+    <div class="links"><a href="../home-demo/">直接試玩（不用登入）</a><a href="https://github.com/everydaylife0424-creator/home-board">GitHub 原始碼</a></div>
+  </div>
+  <dl>
+    <dt>形式</dt><dd>可安裝的網頁 App（PWA）</dd>
+    <dt>時間</dt><dd>2026 年 11 月起，持續更新</dd>
+    <dt>技術</dt><dd>原生 JavaScript、Firebase、GitHub Pages、Google 日曆 API</dd>
+    <dt>規模</dt><dd>兩個月 96 次更新</dd>
+  </dl>
+</section>
+
+<iframe class="frame" src="../home-demo/" title="HOME 試玩版" loading="lazy"></iframe>
+<p class="cap">上面是試玩版，資料是假的，你做的修改只存在自己的瀏覽器。可以勾待辦、拖曳排序、右鍵編輯，或從左側切到健身頁。</p>
+
+<section class="sec">
+  <h2>問題</h2>
+  <div>
+    <p>我原本用 Notion，遇到三個問題：看不出一週做完多少、每週都要重建一樣的清單、在 iPad 上打字時版面會跳。現成工具改不了這些，所以我自己做了一個。</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>做法</h2>
+  <div>
+    <ul>
+      <li>待辦依急迫程度分三欄，有日期的事在十天內會自動移到最急的那欄；沒做完的項目自動帶到今天。</li>
+      <li>資料存在 Firebase，用 Google 帳號登入，部署在 GitHub Pages。行程雙向同步到 Google 日曆；因為不能使用付費方案，改用 Google Apps Script 維持日曆授權。</li>
+      <li>健身頁記錄每次的組數、次數和重量，依肌群畫訓練量曲線。多益、口說、日文和證照的讀書計畫，會依日期自動排進每天的卡片。</li>
+      <li>每次改版都在手機、iPad、電腦三種寬度實際測試，包含淺色與深色模式。</li>
+    </ul>
+    <figure><img src="../img/home-gym.jpg" alt="HOME 健身頁的月曆，每天標出練了哪一個課表" width="1380" height="660" loading="lazy"></figure>
+    <p class="cap">健身月曆（試玩版資料）。</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>從使用中學到的</h2>
+  <div>
+    <p>每一次修改都來自實際使用時遇到的不方便。幾個例子：</p>
+    <ul>
+      <li>有一次一個健身分組被誤刪，之後加了「最近刪除」可以救回 30 天內刪掉的東西，刪除有內容的分組也要按兩次。</li>
+      <li>iPhone 不會觸發右鍵，所以所有右鍵功能都補上長按 0.5 秒。</li>
+      <li>用注音打字時，按 Enter 選字會被當成送出，後來改成選字的 Enter 只選字，第二次 Enter 才送出。</li>
+      <li>只看「最大重量」看不出進步，健身圖表改成畫每個肌群的訓練量。</li>
+    </ul>
+  </div>
+</section>
+
+<nav class="next" aria-label="其他作品"><a href="budget.html">← 上一個：預算預測與差異分析助手</a><a href="../#work">所有作品 →</a></nav>
+</main>
+</body>
+</html>
